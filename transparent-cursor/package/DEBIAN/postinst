@@ -2,7 +2,7 @@
 
 # Exit immediately if a command exits with a non-zero status.
 set -e
-# restart openbox for immediate effect
-openbox --restart
+# reload labwc so the theme is picked up (if the running compositor does not refresh the cursor, it applies on the next start)
+labwc --reconfigure
 # Exit cleanly
 exit 0

@@ -1,16 +1,17 @@
 Package: tooloop-gpu-benchmark
-Version: 1.0.0
+Version: 1.1.0
 Maintainer: Tooloop Multimedia
 Homepage: https://www.tooloop.de
 Bugs: https://github.com/glmark2/glmark2
 Section: tooloop/presentation
-Depends: glmark2
+Depends: glmark2-wayland
 Architecture: all
 Name: GPU Benchmark
 Thumbnail: glmark2-thumbnail.jpg
 Media: glmark2-jellyfish.jpg, glmark2-buffer.jpg, glmark2-refract.jpg, glmark2-shadow.jpg
 Description: OpenGL 2.0 and ES 2.0 benchmark
- This is a meta package installing [glmark2](https://github.com/glmark2/glmark2). 
+ This is a meta package installing [glmark2](https://github.com/glmark2/glmark2) (wayland variant,
+ since Tooloop OS runs labwc/wayland).
  glmark2 runs several tests and returns a final total score afterwards.
  It’s useful to compare and benchmark different computers or graphics cards.
  .

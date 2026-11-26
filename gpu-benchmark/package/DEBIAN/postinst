@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-touch /assets/logs/glmark2.txt
-chown tooloop:tooloop /assets/logs/glmark2.txt
+touch /assets/logs/glmark2-wayland.txt
+chown tooloop:tooloop /assets/logs/glmark2-wayland.txt
 
 exit 0

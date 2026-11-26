@@ -1,5 +1,5 @@
 #!/bin/bash
 
-killall glmark2
+killall glmark2-wayland
 
 exit 0
