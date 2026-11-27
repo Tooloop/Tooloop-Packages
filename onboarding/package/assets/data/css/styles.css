@@ -86,18 +86,6 @@ button:active {
     background: var(--medium-grey);
 }
 
-button.close-button {
-    top: 1rem;
-    right: 1rem;
-}
-button.close-button:hover {
-    background-color: rgba(255,255,255, 0.1);
-}
-
-button.close-button svg {
-    stroke: white;
-}
-
 button.slide-button {
     bottom: calc((var(--height) / 4 - 2rem) / 2);
 }

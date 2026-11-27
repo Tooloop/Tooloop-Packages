@@ -4,11 +4,8 @@
 # https://peter.sh/experiments/chromium-command-line-switches/
 
 COMMAND="chromium-browser \
---disable-features=Translate,Infobars \
---no-default-browser-check \
---no-first-run \
---noerrdialogs \
---class=TooloopOnboarding \
+--ozone-platform-hint \
+--window-size=800,600 \
 --app=file:///media/assets/data/index.html"
 
 if [ $EUID == 0 ]; then
