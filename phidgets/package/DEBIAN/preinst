@@ -1,3 +1,0 @@
-#!/bin/bash
-
-curl -fsSL https://www.phidgets.com/downloads/setup_linux | bash -

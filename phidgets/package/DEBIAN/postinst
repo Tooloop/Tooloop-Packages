@@ -1,0 +1,35 @@
+#!/bin/bash
+set -e
+
+# --- Vendor repository ---
+# Set up the Phidgets apt repository transparently, mirroring the vendor
+# install script (https://www.phidgets.com/downloads/setup_linux) without
+# piping it through the shell: calling it directly would run apt inside
+# this maintainer script (dpkg lock deadlock) and bails on any error,
+# aborting the whole package install.
+# Codename detection follows the vendor script: UBUNTU_CODENAME first,
+# then DEBIAN_CODENAME, then VERSION_CODENAME. The repo serves a branch
+# for every Ubuntu LTS / Debian release codename.
+CODENAME=""
+for os_var in UBUNTU_CODENAME DEBIAN_CODENAME VERSION_CODENAME; do
+  if [ -z "$CODENAME" ]; then
+    CODENAME="$(. /etc/os-release && eval echo "\$${os_var}")"
+  fi
+done
+ARCH="$(dpkg --print-architecture)"
+wget -qO /usr/share/keyrings/phidgets.gpg https://www.phidgets.com/gpgkey/pubring.gpg
+chmod 644 /usr/share/keyrings/phidgets.gpg
+cat >/etc/apt/sources.list.d/phidgets.list <<EOF
+deb [arch=${ARCH} signed-by=/usr/share/keyrings/phidgets.gpg] https://www.phidgets.com/debian ${CODENAME} main
+EOF
+
+# --- Deferred install of the Phidgets packages ---
+# libphidget22 and friends cannot be installed in this very transaction: the
+# repository only exists now, and dpkg locks are held while this script runs.
+# The oneshot unit installs them right after the package is unpacked (and
+# retries on failure, e.g. when apt is still busy).
+systemctl daemon-reload
+systemctl enable tooloop-phidgets-setup.service
+systemctl start tooloop-phidgets-setup.service || true
+
+exit 0

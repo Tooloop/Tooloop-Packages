@@ -1,0 +1,17 @@
+[Unit]
+Description=Install Phidgets runtime packages from the vendor repository
+# The tooloop-phidgets package sets up the Phidgets apt repository in its
+# postinst but cannot install the library in the same transaction (dpkg
+# locks are held). This oneshot unit does the deferred install.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'apt-get update && apt-get install -y libphidget22 libphidget22extra phidget22networkserver phidget22admin'
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

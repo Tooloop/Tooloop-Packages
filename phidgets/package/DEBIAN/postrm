@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+# Stop and disable the deferred-install unit
+systemctl stop tooloop-phidgets-setup.service 2>/dev/null || true
+systemctl disable tooloop-phidgets-setup.service 2>/dev/null || true
+
+# Remove the vendor repository again
+rm -f /etc/apt/sources.list.d/phidgets.list
+rm -f /usr/share/keyrings/phidgets.gpg
+systemctl daemon-reload
+
+# Note: libphidget22 and friends stay installed; remove them manually with
+# apt purge if desired.
+
+exit 0
