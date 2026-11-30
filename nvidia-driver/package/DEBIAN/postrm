@@ -5,20 +5,33 @@ set -e
 systemctl stop tooloop-nvidia-driver-setup.service 2>/dev/null || true
 systemctl disable tooloop-nvidia-driver-setup.service 2>/dev/null || true
 
-# Remove the driver packages again (globbing handled by apt).
-# Tolerated to fail: e.g. when the deferred install is still running and
-# holds the apt lock; the packages then stay until the next autoremove.
-apt-get purge -y \
-    'nvidia-driver-*' \
-    'nvidia-utils-*' \
-    'nvidia-dkms-*' \
-    'nvidia-kernel-common-*' \
-    'nvidia-kernel-source-*' \
-    'xserver-xorg-video-nvidia*' \
-    'libnvidia-*' \
-    'nvidia-prime' \
-    || true
+# --- Deferred removal of the driver packages ---
+# The driver packages cannot be removed in this very transaction: apt cannot
+# be run from a maintainer script, because dpkg holds its locks while this
+# script runs. This oneshot unit purges them right after the transaction has
+# finished (and retries on failure, e.g. when the deferred install is still
+# running and holds the apt lock). The package files are already gone at
+# this point, so the unit is written here instead of being shipped with the
+# package, and it removes itself after a successful run.
+cat >/etc/systemd/system/tooloop-nvidia-driver-cleanup.service <<'EOF'
+[Unit]
+Description=Remove the NVIDIA driver packages
+
+[Service]
+Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/usr/bin/apt-get purge -y nvidia-driver-* nvidia-utils-* nvidia-dkms-* nvidia-kernel-common-* nvidia-kernel-source-* xserver-xorg-video-nvidia* libnvidia-* nvidia-prime
+ExecStartPost=/bin/sh -c 'systemctl disable tooloop-nvidia-driver-cleanup.service; rm -f /etc/systemd/system/tooloop-nvidia-driver-cleanup.service; systemctl daemon-reload'
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
 
 systemctl daemon-reload
+systemctl enable tooloop-nvidia-driver-cleanup.service
+systemctl start --no-block tooloop-nvidia-driver-cleanup.service
 
 exit 0

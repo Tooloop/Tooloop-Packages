@@ -8,6 +8,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
 ExecStart=/bin/sh -c 'apt-get update && apt-get install -y libphidget22 libphidget22extra phidget22networkserver phidget22admin'
 RemainAfterExit=yes
 Restart=on-failure

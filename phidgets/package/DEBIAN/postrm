@@ -5,13 +5,33 @@ set -e
 systemctl stop tooloop-phidgets-setup.service 2>/dev/null || true
 systemctl disable tooloop-phidgets-setup.service 2>/dev/null || true
 
-# Remove the libraries
-apt purge libphidget22 libphidget22extra phidget22networkserver phidget22admin
+# --- Deferred removal of the Phidgets packages ---
+# The libraries cannot be removed in this very transaction: apt cannot be
+# run from a maintainer script, because dpkg holds its locks while this
+# script runs. This oneshot unit purges them right after the transaction
+# has finished (and retries on failure, e.g. when apt is still busy).
+# The package files are already gone at this point, so the unit is written
+# here instead of being shipped with the package, and it removes itself
+# after a successful run.
+cat >/etc/systemd/system/tooloop-phidgets-cleanup.service <<'EOF'
+[Unit]
+Description=Remove the Phidgets runtime packages
 
-# Remove the vendor repository again
-rm -f /etc/apt/sources.list.d/phidgets.list
-rm -f /usr/share/keyrings/phidgets.gpg
+[Service]
+Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/usr/bin/apt-get purge -y libphidget22 libphidget22extra phidget22networkserver phidget22admin
+ExecStartPost=/bin/sh -c 'systemctl disable tooloop-phidgets-cleanup.service; rm -f /etc/systemd/system/tooloop-phidgets-cleanup.service; systemctl daemon-reload'
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
 systemctl daemon-reload
-
+systemctl enable tooloop-phidgets-cleanup.service
+systemctl start --no-block tooloop-phidgets-cleanup.service
 
 exit 0

@@ -27,9 +27,13 @@ EOF
 # libphidget22 and friends cannot be installed in this very transaction: the
 # repository only exists now, and dpkg locks are held while this script runs.
 # The oneshot unit installs them right after the package is unpacked (and
-# retries on failure, e.g. when apt is still busy).
+# retries on failure, e.g. when apt is still busy). --no-block returns
+# immediately, so this transaction ends and releases the dpkg lock before
+# the unit's apt-get install runs — a blocking start would make the first
+# attempt run into the still-held lock and fail (the restart would recover,
+# but every install would show a spurious job failure).
 systemctl daemon-reload
 systemctl enable tooloop-phidgets-setup.service
-systemctl start tooloop-phidgets-setup.service || true
+systemctl start --no-block tooloop-phidgets-setup.service
 
 exit 0

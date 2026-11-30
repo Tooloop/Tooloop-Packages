@@ -1,5 +1,5 @@
 Package: tooloop-phidgets
-Version: 1.1.0
+Version: 1.1.1
 Maintainer: Tooloop Multimedia
 Homepage: https://www.tooloop.de
 Bugs: https://github.com/Tooloop/Tooloop-Packages
@@ -15,10 +15,8 @@ Description: Adds support for Phidgets USB sensing products
  following packages via tooloop-phidgets-setup.service (deferred, see the
  unit's description):
  .
- - **libphidget22** – Phidgets runtime library
- - **libphidget22extra** – Phidget Extra runtime library
- - **phidget22admin** – Phidgets Admin Utility
- - **phidget22networkserver** – Phidgets Network Server
+ - **libphidget22** – Phidgets runtime library  
+ - **libphidget22extra** – Phidget Extra runtime library  
+ - **phidget22admin** – Phidgets Admin Utility  
+ - **phidget22networkserver** – Phidgets Network Server  
 Thumbnail: thumbnail-phidgets.png
-
-
