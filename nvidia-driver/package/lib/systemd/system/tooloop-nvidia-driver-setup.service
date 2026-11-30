@@ -1,0 +1,19 @@
+[Unit]
+Description=Detect and install the NVIDIA driver for the present GPU
+# The tooloop-nvidia-driver package cannot install the driver in its own
+# postinst (dpkg locks are held while maintainer scripts run). This oneshot
+# unit runs ubuntu-drivers install right after the package is unpacked
+# (and retries on failure, e.g. when apt is still busy).
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/tooloop/install-nvidia-driver.sh
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=30min
+
+[Install]
+WantedBy=multi-user.target

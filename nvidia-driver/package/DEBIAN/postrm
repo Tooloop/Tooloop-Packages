@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+
+# Stop and disable the deferred-install unit
+systemctl stop tooloop-nvidia-driver-setup.service 2>/dev/null || true
+systemctl disable tooloop-nvidia-driver-setup.service 2>/dev/null || true
+
+# Remove the driver packages again (globbing handled by apt).
+# Tolerated to fail: e.g. when the deferred install is still running and
+# holds the apt lock; the packages then stay until the next autoremove.
+apt-get purge -y \
+    'nvidia-driver-*' \
+    'nvidia-utils-*' \
+    'nvidia-dkms-*' \
+    'nvidia-kernel-common-*' \
+    'nvidia-kernel-source-*' \
+    'xserver-xorg-video-nvidia*' \
+    'libnvidia-*' \
+    'nvidia-prime' \
+    || true
+
+systemctl daemon-reload
+
+exit 0

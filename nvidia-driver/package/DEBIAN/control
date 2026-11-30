@@ -1,0 +1,26 @@
+Package: tooloop-nvidia-driver
+Version: 1.0.0
+Maintainer: Tooloop Multimedia
+Homepage: https://www.tooloop.de
+Bugs: https://www.github.com/Tooloop/Tooloop-Packages
+Section: tooloop/addon
+Architecture: amd64
+Depends: pciutils, ubuntu-drivers-common
+Name: NVIDIA graphics driver
+Thumbnail: thumbnail-nvidia-driver.png
+Description: Installs the NVIDIA graphics driver for the detected GPU
+ This package does not ship any driver itself. After installation, a
+ systemd oneshot unit (deferred, see the unit's description) detects the
+ NVIDIA GPU and runs [ubuntu-drivers install](https://manpages.ubuntu.com/manpages/en/man1/ubuntu-drivers.1.html)
+ to install the driver variant Ubuntu recommends for the present hardware:
+ current GPUs get the current driver (open kernel module where applicable),
+ legacy GPUs get the matching legacy metapackage, Optimus/hybrid setups get
+ nvidia-prime and friends.
+ .
+ If no NVIDIA hardware is found, the unit logs this and does nothing, so
+ the package is safe to install on non-NVIDIA machines.
+ .
+ The deferred install is necessary because the driver packages cannot be
+ installed in the same dpkg transaction as this meta-package (the dpkg
+ lock is held while the maintainer scripts run). A reboot is required
+ after the driver has been installed.

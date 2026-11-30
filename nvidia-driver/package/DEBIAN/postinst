@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+
+# --- Deferred install of the driver ---
+# The driver cannot be installed in this very transaction (dpkg locks are
+# held while this script runs). The oneshot unit installs it right after
+# the package is unpacked (and retries on failure, e.g. when apt is busy).
+systemctl daemon-reload
+systemctl enable tooloop-nvidia-driver-setup.service
+systemctl start tooloop-nvidia-driver-setup.service || true
+
+exit 0
