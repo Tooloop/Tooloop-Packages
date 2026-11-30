@@ -14,7 +14,7 @@ for folder in *; do
         packagename="${package#*: }_${version#*: }_${arch#*: }"
         
         # Build Debian package
-        dpkg --build package $packagename.deb
+        dpkg-deb --build --root-owner-group package $packagename.deb
         
         # Bundle it with media files for the Tooloop app center
         zip -9 --exclude=*package* ../$packagename.zip $packagename.deb media/*
