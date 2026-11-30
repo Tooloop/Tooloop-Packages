@@ -5,7 +5,7 @@ Homepage: https://www.tooloop.de
 Bugs: https://www.github.com/Tooloop/Tooloop-Packages
 Section: tooloop/addon
 Architecture: amd64
-Depends: intel-media-va-driver-non-free intel-gpu-tools mesa-vulkan-drivers
+Depends: intel-media-va-driver-non-free, intel-gpu-tools, mesa-vulkan-drivers
 Name: Intel Graphics Stack
 Thumbnail: thumbnail-intel-graphics-stack.png
 Description: Installs the Intel Graphics Stack (Media Driver, GPU tools, Vulkan)
