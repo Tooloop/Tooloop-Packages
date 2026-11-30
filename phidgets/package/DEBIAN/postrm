@@ -13,6 +13,11 @@ systemctl disable tooloop-phidgets-setup.service 2>/dev/null || true
 # The package files are already gone at this point, so the unit is written
 # here instead of being shipped with the package, and it removes itself
 # after a successful run.
+
+# Remove the vendor repository
+rm -f /etc/apt/sources.list.d/phidgets.sources
+rm -f /usr/share/keyrings/phidgets.gpg
+
 cat >/etc/systemd/system/tooloop-phidgets-cleanup.service <<'EOF'
 [Unit]
 Description=Remove the Phidgets runtime packages

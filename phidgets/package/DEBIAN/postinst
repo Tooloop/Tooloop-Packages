@@ -19,8 +19,13 @@ done
 ARCH="$(dpkg --print-architecture)"
 wget -qO /usr/share/keyrings/phidgets.gpg https://www.phidgets.com/gpgkey/pubring.gpg
 chmod 644 /usr/share/keyrings/phidgets.gpg
-cat >/etc/apt/sources.list.d/phidgets.list <<EOF
-deb [arch=${ARCH} signed-by=/usr/share/keyrings/phidgets.gpg] https://www.phidgets.com/debian ${CODENAME} main
+cat >/etc/apt/sources.list.d/phidgets.sources <<EOF
+Types: deb
+URIs: https://www.phidgets.com/debian
+Suites: ${CODENAME}
+Components: main
+Architectures: ${ARCH}
+Signed-By: /usr/share/keyrings/phidgets.gpg
 EOF
 
 # --- Deferred install of the Phidgets packages ---
